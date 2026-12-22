@@ -1,5 +1,15 @@
 # Locomotive decoder roadmap
 
-Deferred until physical control work begins. Use motor characterization and power evidence to guide the driver interface. Review local stopping, link loss and restart behavior before motion trials.
+## Now
+
+Exercise the shared protocol in memory on the host and build the simulation for ESP32-S3 and ESP32-C3. Keep board-specific wiring and physical outputs out of this phase.
+
+## Next
+
+Replay the protocol vectors on isolated boards when available. Review peer authentication, durable identity and counters before enabling a wireless control path. Measure loss and latency with no motors connected.
+
+## Later
+
+Keep the C3 option open for space-constrained installations. Review watchdog timing, independent power cutoff, motor characterization and local fault handling before any powered motion trial.
 
 [Current ecosystem priorities](https://github.com/railruntime/architecture/blob/main/ROADMAP.md)
