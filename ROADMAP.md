@@ -1,6 +1,7 @@
 # Locomotive decoder roadmap
 
 ## Now
+The desktop roster bench exercises speed limits and momentum. On-device simulations retain direct response. Verify physical braking and standstill feedback separately.
 
 Exercise local stop, motion feedback, watchdog and output failure through a board-independent interface in the default simulation. Hardware adapters remain open.
 

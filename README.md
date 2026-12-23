@@ -48,7 +48,7 @@ Outputs live under `build-<target>-discovery/`. The bench defaults advertise `de
 idf.py -C discovery -B "$PWD/build-esp32s3-discovery" menuconfig
 ```
 
-Registration is temporary and unauthenticated. A newer beacon refreshes the entry. Five seconds of silence removes it. An echo indicates a round trip only. Keep the bench isolated from motors and track power. Follow the [discovery checklist](https://github.com/railruntime/protocol/blob/8f9ba434780e7dde8dd15e95523ea0d9db97cfee/DISCOVERY.md) when boards are available.
+Registration is temporary and unauthenticated. A newer beacon refreshes the entry. Five seconds of silence removes it. An echo indicates a round trip only. Keep the bench isolated from motors and track power. Follow the [discovery checklist](https://github.com/railruntime/protocol/blob/54198bd81f4133214a42e28af5b5ef1cf330903f/DISCOVERY.md) when boards are available.
 
 ## Optional pairing diagnostic
 
@@ -59,15 +59,15 @@ test/build.sh esp32s3 pairing
 test/build.sh esp32c3 pairing
 ```
 
-Outputs are in `build-<target>-pairing/`. Use the [pairing and revocation guide](https://github.com/railruntime/protocol/blob/8f9ba434780e7dde8dd15e95523ea0d9db97cfee/PAIRING.md) from the pinned protocol checkout. This profile generates a persistent local identity and stores one peer record in NVS. It does not use the discovery labels or grant control. Local serial provisioning and flash storage are unencrypted. Use only on a trusted bench without motors. No physical pairing tests have been performed.
+Outputs are in `build-<target>-pairing/`. Use the [pairing and revocation guide](https://github.com/railruntime/protocol/blob/54198bd81f4133214a42e28af5b5ef1cf330903f/PAIRING.md) from the pinned protocol checkout. This profile generates a persistent local identity and stores one peer record in NVS. It does not use the discovery labels or grant control. Local serial provisioning and flash storage are unencrypted. Use only on a trusted bench without motors. No physical pairing tests have been performed.
 
 ## Optional wireless simulation
 
 Build with `test/build.sh esp32s3 wireless` or `test/build.sh esp32c3 wireless`. Outputs are in `build-<target>-wireless/`. Use the same paired boards and preserve their NVS storage. No keys are embedded in the image.
 
-Use the decoder console to type `offer`. Local `stop` and `trip` inhibit the simulated output. After `clear`, make a fresh offer. The ten-second manual supervision window is for testing only. Keep all motor hardware disconnected. Read the [wireless exercise and recovery checks](https://github.com/railruntime/protocol/blob/8f9ba434780e7dde8dd15e95523ea0d9db97cfee/WIRELESS.md) before a bench trial.
+Use the decoder console to type `offer`. Local `stop` and `trip` inhibit the simulated output. After `clear`, make a fresh offer. The ten-second manual supervision window is for testing only. Keep all motor hardware disconnected. Read the [wireless exercise and recovery checks](https://github.com/railruntime/protocol/blob/54198bd81f4133214a42e28af5b5ef1cf330903f/WIRELESS.md) before a bench trial.
 
-The decoder sends authenticated samples of its simulated output at a nominal 2 Hz. Sampling does not extend the supervision window. See the [desktop bench guide](https://github.com/railruntime/protocol/blob/8f9ba434780e7dde8dd15e95523ea0d9db97cfee/reference/bench/README.md) for the dual-console setup.
+The decoder sends authenticated samples of its simulated output at a nominal 2 Hz. Sampling does not extend the supervision window. See the [desktop bench guide](https://github.com/railruntime/protocol/blob/54198bd81f4133214a42e28af5b5ef1cf330903f/reference/bench/README.md) for the dual-console setup.
 
 ## License
 
@@ -79,9 +79,9 @@ General documentation, including this README, is [CC BY-SA 4.0](LICENSES/CC-BY-S
 
 ## Identify installed firmware
 
-On the pairing and wireless images, send `RR VERSION` at 115200 baud or use Devices → Firmware in the server. Compare the role, chip target, image type and both source revisions with the intended build. See the [version format](https://github.com/railruntime/protocol/blob/8f9ba434780e7dde8dd15e95523ea0d9db97cfee/FIRMWARE.md).
+On the pairing and wireless images, send `RR VERSION` at 115200 baud or use Devices → Firmware in the server. Compare the role, chip target, image type and both source revisions with the intended build. See the [version format](https://github.com/railruntime/protocol/blob/54198bd81f4133214a42e28af5b5ef1cf330903f/FIRMWARE.md).
 
-**Storage change.** The previous protocol pin used a separate epoch and 103-byte record. This revision requires the combined 111-byte record. Older records block startup. Review [storage recovery](https://github.com/railruntime/protocol/blob/8f9ba434780e7dde8dd15e95523ea0d9db97cfee/PAIRING.md#power-loss-and-recovery) before updating. Use fresh isolated test boards with matching images. There is no automatic migration or erase.
+**Storage change.** The previous protocol pin used a separate epoch and 103-byte record. This revision requires the combined 111-byte record. Older records block startup. Review [storage recovery](https://github.com/railruntime/protocol/blob/54198bd81f4133214a42e28af5b5ef1cf330903f/PAIRING.md#power-loss-and-recovery) before updating. Use fresh isolated test boards with matching images. There is no automatic migration or erase.
 
 ## Board interface
 
