@@ -82,3 +82,9 @@ General documentation, including this README, is [CC BY-SA 4.0](LICENSES/CC-BY-S
 On the pairing and wireless images, send `RR VERSION` at 115200 baud or use Devices → Firmware in the server. Compare the role, chip target, image type and both source revisions with the intended build. See the [version format](https://github.com/railruntime/protocol/blob/819f6bbe050d2446677bda41cb9f99baa2190efb/FIRMWARE.md).
 
 **Storage change.** The previous protocol pin used a separate epoch and 103-byte record. This revision requires the combined 111-byte record. Older records block startup. Review [storage recovery](https://github.com/railruntime/protocol/blob/819f6bbe050d2446677bda41cb9f99baa2190efb/PAIRING.md#power-loss-and-recovery) before updating. Use fresh isolated test boards with matching images. There is no automatic migration or erase.
+
+## Board interface
+
+The default simulation uses [Board and Controller](main/board.hpp). A board adapter samples local stop, fault and motion, accepts signed demand in thousandths and eight logical output levels, and provides an independent disable operation. Unknown motion remains unknown. An adapter must implement idempotent disable and leave outputs disabled during startup. Call poll even when the radio is silent. The controller advances its own supervision clock before evaluating requests.
+
+Failed reads, local faults and failed output writes trip the decoder. A failed output write suppresses the acknowledgement. Clearing a trip requires an explicit local reset with a healthy sample and confirmed standstill. Clearing or releasing a stop does not restore authority. The simulation runs entirely in memory. No motor driver, pin mapping, feedback circuit or cutoff timing has been validated. The separate wireless diagnostic remains simulated.

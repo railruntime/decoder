@@ -2,6 +2,8 @@
 
 ## Now
 
+Exercise local stop, motion feedback, watchdog and output failure through a board-independent interface in the default simulation. Hardware adapters remain open.
+
 Exercise the shared protocol in memory on the host and build the simulation for ESP32-S3 and ESP32-C3. Keep board-specific wiring and physical outputs out of this phase.
 
 Cross-compile the separate discovery image for each target. Keep discovery traffic isolated from movement authority.
